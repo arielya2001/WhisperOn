@@ -1,13 +1,13 @@
 #pragma once
 
 // ─── Wi-Fi ───────────────────────────────────────────────────────────────────
-#define WIFI_SSID           "YOUR_SSID"
-#define WIFI_PASS           "YOUR_PASSWORD"
+#define WIFI_SSID           "yaacobibezeq"
+#define WIFI_PASS           "10203040"
 #define WIFI_TIMEOUT_MS     10000
 
 // ─── Wit.ai ───────────────────────────────────────────────────────────────────
 // Create a free account at https://wit.ai, create an app, copy the Server Access Token
-#define WIT_AI_TOKEN        "YOUR_WIT_AI_TOKEN"
+#define WIT_AI_TOKEN        "TXBSOPNUFKCV2OLMUDRZUNIXHQOLZUDN"
 #define WIT_AI_URL          "https://api.wit.ai/speech?v=20230215"
 
 // ─── I2S Pins (INMP441) ───────────────────────────────────────────────────────

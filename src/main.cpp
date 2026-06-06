@@ -22,8 +22,8 @@ static size_t    window_pos   = 0;
 
 // ─── Buffers ─────────────────────────────────────────────────────────────────
 
-static int16_t wake_window[WAKE_WINDOW_SAMPLES];
-static int16_t record_buffer[RECORD_SAMPLES];
+static int16_t* wake_window   = nullptr;
+static int16_t* record_buffer = nullptr;
 
 // ─── Wi-Fi ───────────────────────────────────────────────────────────────────
 
@@ -53,6 +53,13 @@ void setup() {
 
     leds_init();
     leds_blink_all(1, 200);  // startup blink — confirms LEDs work
+
+    wake_window   = (int16_t*)malloc(WAKE_WINDOW_SAMPLES * sizeof(int16_t));
+    record_buffer = (int16_t*)malloc(RECORD_SAMPLES      * sizeof(int16_t));
+    if (!wake_window || !record_buffer) {
+        Serial.println("[Main] FATAL: not enough heap for audio buffers");
+        while (true) delay(1000);
+    }
 
     wifi_connect();
     audio_init();
